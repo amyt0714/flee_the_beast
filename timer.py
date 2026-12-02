@@ -6,6 +6,8 @@ class Timer:
     def __init__(self, seconds):
         """Initialize a timer with the specified seconds.
                 
+        Primary author: Amy Tran
+        
         Args: 
             seconds (int): # of seconds the timer will countdown from.
             
@@ -17,7 +19,9 @@ class Timer:
         
     def start_timer(self, seconds):
         """Starts the timer.
-                
+        
+        Primary author: Amy Tran
+        
         Args: 
             seconds (int): # of seconds the timer will countdown from.
             
@@ -29,6 +33,8 @@ class Timer:
     
     def time_left(self):
         """Calculate the number of seconds remaining.
+        
+        Primary author: Amy Tran
 
         Returns:
             int: remaining seconds that are rounded up.
@@ -45,7 +51,9 @@ class Timer:
     
     def is_finished(self):
         """Checks if the timer is up.
-            
+        
+        Primary author: Amy Tran
+
         Returns:
             bool: True if the timer is over, otherwise False.
         """
@@ -57,7 +65,6 @@ class Timer:
         """Format the remaining time in minutes and seconds.
 
         Primary author: Amy Tran
-        Techniques claimed: F-strings containing expressions.
 
         Returns:
             str: A formatted string that displays the remaining time in MM:SS format.
@@ -74,7 +81,11 @@ class GameTimer(Timer):
 
     def __init__(self):
         """Initializes the overall game timer.
-
+        
+        Primary author: Amy Tran
+        
+        Technique claimed: super()
+        
         Side Effects:
             Initializes a 600-second game timer.
         """
@@ -82,6 +93,8 @@ class GameTimer(Timer):
         
     def check_time(self, player_requested=False):
         """Display the remaining time when requested by the player.
+        
+        Primary author: Amy Tran
     
         Techniques claimed: Optional parameters and keyword arguments.
     
@@ -103,6 +116,8 @@ class BeastTimer(Timer):
     def __init__(self):
         """Initialize the beast movement timer.
 
+        Primary author: Amy Tran
+
         Side Effects:
             Initializes a 60-second movement timer.
         """
@@ -110,6 +125,8 @@ class BeastTimer(Timer):
         
     def should_move(self):
         """Check whether the beast should move.
+        
+        Primary author: Amy Tran
 
         Returns:
             bool: True if the beast should move, otherwise False.
@@ -127,6 +144,8 @@ class HackingTimer(GameTimer):
 
     def __init__(self):
         """Initializes the hacking timer.
+        
+        Primary author: Amy Tran
 
         Side Effects:
             Initializes a three-second timer.

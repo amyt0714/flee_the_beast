@@ -22,7 +22,7 @@ class Player:
     """Player class representing the player in Flee the Beast."""
 
 
-    def __init__(self, player_location):
+    def __init__(self, starting_location=0):
         """Initialize the player and their attributes.
 
         Primary Author:
@@ -33,9 +33,10 @@ class Player:
 
         Side Effects:
             Starts player lives at 3
+            Player's starting_location is set to 0
         """
 
-        self.player_location = player_location
+        self.current_location = starting_location
         self.player_lives = 3
 
 
@@ -75,7 +76,7 @@ class Player:
             self.take_damage(1)
 
 
-    def move_player_room(self, room_id):
+    def move_room(self, room_id, rooms):
         """Moves the player to a different room if the selected room is connected to their current room.
 
         Primary Author:
@@ -83,17 +84,33 @@ class Player:
         
         Args:
             room_id: room identifer for the room the player wants to move to
+            rooms (dict): Dictionary containing all Room objects.
 
         Side Effects:
             Updates player_location if the selected room is connected to player's current room
         """
         # intended to work with Room class, still WIP
         new_room = room_id
-
+        # gets the player's current room
+        current_room = rooms[self.current_location]
         # check if the selected new_room is connected to player's current room
+        if room_id not in rooms:
+            print("That room does not exist.")
 
         # if room is connected to current one, update player_location
-
+        if room_id in current_room.connections:
+            self.current_location = room_id
+            print(f"You moved successfully to Room {self.current_location}.")
+            
         # if requested room is not connected to current one, do not change player location
-        
         ### if new_room ...:
+
+    def display_location(self):
+        """Displays the player's current location.
+
+        Primary author: Amy Tran
+
+        Returns:
+            str: Formatted string showing the player's current room.
+        """
+        return f"You are currently in Room {self.current_location}."
