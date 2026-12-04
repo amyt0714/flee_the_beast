@@ -51,4 +51,53 @@ class Computer:
         self.delay_time = random.randint(1, 10)
         return self.delay_time
     
+
+def place_computers(rooms, num_computers=5):
+    """Randomly distribute computers throughout the facility.
+
+    Primary author: Amy Tran
+
+    Args:
+        rooms (dict): A dictionary containing all Room objects.
+        num_computers (int): # of computers to place.
+
+    Returns:
+        list: Computer objects assigned to different rooms.
+    """
     
+    available_rooms = [room_id for room_id in rooms.keys() if room_id != 0]
+    # Checks if all room ids are in available_rooms will delete later
+    print(available_rooms)
+    
+    random.shuffle(available_rooms)
+    # Checks if the room ids in available_rooms are shuffled will delete later
+    print(available_rooms)
+
+    selected_rooms = []
+
+    for room_id in available_rooms:
+        # Stops if all 5 computers have been placed.
+        if len(selected_rooms) == num_computers:
+            break
+
+        # Check whether the room is connected to another computer's room.
+        is_connected = False
+
+        for room in selected_rooms:
+            if room_id in rooms[room].connections:
+                is_connected = True
+                break
+
+        if not is_connected:
+            selected_rooms.append(room_id)
+        
+    computers = []
+    computer_id = 1
+
+    for room_id in selected_rooms:
+        computer = Computer(computer_id, room_id)
+        computers.append(computer)
+        computer_id += 1
+
+    return computers
+
