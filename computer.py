@@ -39,3 +39,16 @@ class Computer:
         current_key = random.choice(available_keys)
 
         return current_key
+    
+    def select_delay_time(self):
+        """Select a random delay before displaying the hacking key.
+
+        Primary author: Amy Tran
+
+        Returns:
+            int: A random delay time between 1-10 seconds.
+        """
+        self.delay_time = random.randint(1, 10)
+        return self.delay_time
+    
+    
