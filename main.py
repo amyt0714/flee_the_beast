@@ -1,5 +1,7 @@
 from player import Player
 from room import build_room_map
+from computer import place_computers
+
 
 def main():
     """Test running a basic room navigation test.
@@ -12,6 +14,16 @@ def main():
     rooms = build_room_map()
     player = Player()
 
+    # Places computers throughout the map
+    computers = place_computers(rooms)
+    
+    # Displays computer locations for testing WILL DELETE LATER
+    print("\nComputers placed:")
+    for computer in computers:
+        print(f"Computer {computer.computer_id}: Room {computer.computer_location}")
+    
+    
+    # Starting game (needs instructions)
     print("Welcome to the Flee The Beast!")
     print(player.display_location())
 

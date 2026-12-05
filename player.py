@@ -89,7 +89,6 @@ class Player:
         Side Effects:
             Updates player_location if the selected room is connected to player's current room
         """
-        # intended to work with Room class, still WIP
         
         # gets the player's current room
         current_room = rooms[self.current_location]
@@ -103,7 +102,6 @@ class Player:
             print(f"You moved successfully to Room {self.current_location}.")
             
         # if requested room is not connected to current one, do not change player location
-    
 
     def display_location(self):
         """Displays the player's current location.

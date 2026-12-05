@@ -2,12 +2,11 @@ class Room:
     """Represents a room in the game."""
     
     def __init__(self, room_id):
-        """Initializes a room with a name, room_id, and the previous_room_id.
+        """Initializes a room with a name and room_id
         
         Args:
             name (str): Room name.
             room_id (int): Unique identifier for the room.
-            previous_room_id (int or None): ID of the room directly before this room.
         """
         self.room_id = room_id
         self.connections = []
