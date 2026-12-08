@@ -29,7 +29,7 @@ class Player:
             Lesli Carrasco-Merino
         
         Args:
-            player_location: identifies the room the player is currently in
+            starting_location: identifies the room the player is currently in (player starts in Room 0)
 
         Side Effects:
             Starts player lives at 3
@@ -51,10 +51,10 @@ class Player:
 
         Side Effects:
             Updates the player's remaining lives
+            Prevents player lives from becoming negative
         """
 
-        updated_player_lives = self.player_lives - damage_amount
-        self.player_lives = updated_player_lives
+        self.player_lives = max(0, self.player_lives - damage_amount)
 
 
     def check_beast_encounter(self, beast):
@@ -69,12 +69,17 @@ class Player:
 
         Side Effects:
             One life will be taken from the player_lives if they encounter the beast
+
+        Returns:
+            Bool: True if there is a beast encounter, False otherwise
         """
-        beast_location = beast.beast_location
 
-        if self.player_location == beast_location:
+        if self.current_location == beast.location:
             self.take_damage(1)
-
+            return True
+        else:
+            return False
+        
 
     def move_room(self, room_id, rooms):
         """Moves the player to a different room if the selected room is connected to their current room.
@@ -97,11 +102,13 @@ class Player:
             print("That room does not exist.")
 
         # if room is connected to current one, update player_location
-        if room_id in current_room.connections:
+        elif room_id in current_room.connections:
             self.current_location = room_id
             print(f"You moved successfully to Room {self.current_location}.")
+
+        else:
+            print("That room is not connected to your current room.")
             
-        # if requested room is not connected to current one, do not change player location
 
     def display_location(self):
         """Displays the player's current location.
