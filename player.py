@@ -119,3 +119,15 @@ class Player:
             str: Formatted string showing the player's current room.
         """
         return f"You are currently in Room {self.current_location}."
+
+    def is_alive(self):
+        """Checks if the player is alive (Lives must be greater than 0).
+        
+           Primary author: Lesli Carrasco-Merino
+           
+           Returns: Bool, True if player is alive, False otherwise"""
+
+        if self.player_lives > 0:
+            return True
+        else:
+            return False
