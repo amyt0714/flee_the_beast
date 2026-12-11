@@ -1,5 +1,7 @@
 import random
 import re
+import time
+from timer import HackingTimer
 
 class Computer:
     """Represent a computer in the current game that the player needs to hack."""
@@ -19,7 +21,7 @@ class Computer:
         self.computer_id = computer_id
         self.computer_location = computer_location
         self.is_hacked = False
-        self.hack_timer = 3
+        self.hack_timer = HackingTimer()
         self.delay_time = 0
         self.pressed_key = None
         self.hack_start_time = None
@@ -50,7 +52,29 @@ class Computer:
         """
         self.delay_time = random.randint(1, 10)
         return self.delay_time
-    
+
+    def start_hack(self, current_key, delay_time):
+        """Starts the computer minigame.
+        
+        Primary author: Amy Tran
+        
+        Args:
+            current_key (str): The randomly selected key the player must enter.
+            delay_time (int): The number of seconds the player has to wait before showing the key.
+
+        Side Effects:
+            Displays the hacking key and starts the three-second response timer.
+            Records the starting time of the player's hacking attempt.
+        """
+        
+        print("The hacking key will appear soon... be ready to press it!")
+        time.sleep(delay_time)
+        print(f"\nYOU HAVE 3 SECONDS TO PRESS THIS KEY:     {current_key}")
+        
+        # Starts the hacking timer when the key shows up
+        self.hack_timer.start_timer()
+        self.hack_start_time = time.monotonic()
+        
 
 def place_computers(rooms, num_computers=5):
     """Randomly distribute computers throughout the facility under constraints like excessive clustering
