@@ -31,9 +31,9 @@ def main():
     result = test_computer.hack_computer()
 
     if result:
-        print("\nAll five attempts completed successfully!")
+        print(f"\nComputer {test_computer.computer_id} successfully hacked!")
     else:
-        print("\nComputer hacking unsuccessful.")
+        print(f"\nComputer {test_computer.computer_id} hacking unsuccessful :(")
     
     
     

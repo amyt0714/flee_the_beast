@@ -48,9 +48,9 @@ class Computer:
         Primary author: Amy Tran
 
         Returns:
-            int: A random delay time between 1-10 seconds.
+            int: A random delay time between 3-10 seconds.
         """
-        self.delay_time = random.randint(1, 10)
+        self.delay_time = random.randint(3, 10)
         return self.delay_time
 
     def start_hack(self, current_key, delay_time):
@@ -67,7 +67,7 @@ class Computer:
             Records the starting time of the player's hacking attempt.
         """
         print(f"\nStarting an attempt to hack computer {self.computer_id}...")
-        print("\nThe hacking key will appear soon... be ready to press it!")
+        print("\nThe hacking key will appear soon... be ready to enter it!")
         time.sleep(delay_time)
         print(f"\nYOU HAVE 3 SECONDS TO PRESS THIS KEY:   {current_key}")
         
@@ -95,10 +95,10 @@ class Computer:
             return False
         
         if pressed_key.lower() == current_key:
-            print("You have entered the correct key!")
+            print("\nYou have entered the correct key!")
             return True
         
-        print("You have entered the incorrect key! Hacking failed.\n\nYou lost half a life!") 
+        print("\nYou have entered the incorrect key! Hacking failed.\n\nYou lost half a life!") 
         return False
     # Still need to incorporate the player lives to decrease in this
     
@@ -117,7 +117,7 @@ class Computer:
         """
         
         for round in range(5):
-            print(f"\nHacking attempt {round+1}/5")
+            print(f"\n------------ HACKING ATTEMPT {round+1}/5 ------------")
             
             current_key = self.select_key()
             delay_time = self.select_delay_time()
@@ -126,7 +126,7 @@ class Computer:
             self.start_hack(current_key, delay_time)
             
             # Gets, strips, and stores the player's response
-            self.pressed_key = input("Enter key: ").strip()
+            self.pressed_key = input("\nEnter key: ").strip()
             
             if not self.check_key(self.pressed_key, current_key):
                 print("\nHacking attempt unsuccessful!")
@@ -134,7 +134,7 @@ class Computer:
         
         # If all five rounds were successful    
         self.is_hacked = True
-        print("\nComputer successfully hacked!")
+        print("\nAll five attempts completed successfully!")
         return True
             
         
