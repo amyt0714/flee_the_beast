@@ -22,35 +22,49 @@ def main():
     for computer in computers:
         print(f"Computer {computer.computer_id}: Room {computer.computer_location}")
     
+    #Testing a computer to hack
+    test_computer = computers[0]
     
-    # Starting game (needs instructions)
-    print("Welcome to the Flee The Beast!\n\nYou have been trapped inside this building with a Beast on the loose!\n\nTo escape, you must find and hack 5 computers, and go back to the starting room.")
-    print("\nYou have 10 minutes to escape the building before it blows up!\n\nThe Beast will move to a random room every minute, so be sure to avoid it!\n\nYou have 3 lives:\n - Every time you encounter the Beast, you lose a life\n - Every time you fail to hack the computer, you lose half a life\n - If you are out of lives, GAME OVER :(\n")
-    print(player.display_location())
+    print(f"\nTesting Computer {test_computer.computer_id}")
 
-    while True:
-        current_room = rooms[player.current_location]
+    # Run the five round hacking minigame
+    result = test_computer.hack_computer()
 
-        print("\nAvailable rooms to enter:")
-        print(current_room.connections)
+    if result:
+        print("\nAll five attempts completed successfully!")
+    else:
+        print("\nComputer hacking unsuccessful.")
+    
+    
+    
+    # # Starting game (needs instructions)
+    # print("Welcome to the Flee The Beast!\n\nYou have been trapped inside this building with a Beast on the loose!\n\nTo escape, you must find and hack 5 computers, and go back to the starting room.")
+    # print("\nYou have 10 minutes to escape the building before it blows up!\n\nThe Beast will move to a random room every minute, so be sure to avoid it!\n\nYou have 3 lives:\n - Every time you encounter the Beast, you lose a life\n - Every time you fail to hack the computer, you lose half a life\n - If you are out of lives, GAME OVER :(\n")
+    # print(player.display_location())
 
-        choice = input("\nEnter a connected room number or Q to quit the game: ")
+    # while True:
+    #     current_room = rooms[player.current_location]
+
+    #     print("\nAvailable rooms to enter:")
+    #     print(current_room.connections)
+
+    #     choice = input("\nEnter a connected room number or Q to quit the game: ")
         
         
-        if choice.lower() == "q":
-            print("GAME OVER.")
-            break
+    #     if choice.lower() == "q":
+    #         print("GAME OVER.")
+    #         break
 
-        try:
-            room_id = int(choice)
-            player.move_room(room_id, rooms)
+    #     try:
+    #         room_id = int(choice)
+    #         player.move_room(room_id, rooms)
 
-        except ValueError as error:
-            print(error)
+    #     except ValueError as error:
+    #         print(error)
 
-        # Display the player's location after each decision.
-        print()
-        print(player.display_location())
+    #     # Display the player's location after each decision.
+    #     print()
+    #     print(player.display_location())
 
 
 if __name__ == "__main__":

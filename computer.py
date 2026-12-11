@@ -66,16 +66,78 @@ class Computer:
             Displays the hacking key and starts the three-second response timer.
             Records the starting time of the player's hacking attempt.
         """
-        
-        print("The hacking key will appear soon... be ready to press it!")
+        print(f"\nStarting an attempt to hack computer {self.computer_id}...")
+        print("\nThe hacking key will appear soon... be ready to press it!")
         time.sleep(delay_time)
-        print(f"\nYOU HAVE 3 SECONDS TO PRESS THIS KEY:     {current_key}")
+        print(f"\nYOU HAVE 3 SECONDS TO PRESS THIS KEY:   {current_key}")
         
         # Starts the hacking timer when the key shows up
         self.hack_timer.start_timer()
         self.hack_start_time = time.monotonic()
         
+    def check_key(self, pressed_key, current_key):
+        """Checks if the pressed key is the correct one and if it was entered within the time limit.
+        
+        Primary Author: Amy Tran
+        
+        Args:
+            pressed_key (str): The key entered by the player.
+            current_key (str): The correct randomly selected key.
 
+        Returns:
+            bool: True if the correct key was entered before three seconds pass, otherwise False.
+        """
+        
+        response_time = time.monotonic() - self.hack_start_time
+        
+        if response_time > 3:
+            print("You did not enter the key in time! Hacking failed.\n\nYou lost half a life!")
+            return False
+        
+        if pressed_key.lower() == current_key:
+            print("You have entered the correct key!")
+            return True
+        
+        print("You have entered the incorrect key! Hacking failed.\n\nYou lost half a life!") 
+        return False
+    # Still need to incorporate the player lives to decrease in this
+    
+    def hack_computer(self):
+        """Runs the computer minigame with 5 rounds.
+        
+        Primary author: Amy Tran
+        
+        Returns:
+            bool: True if the player successfully completes all five rounds, otherwise False.
+
+        Side Effects:
+            Displays the hacking minigame in the console,
+            stores player's input,
+            and updates the computer's is_hacked attribute when all five attempts are successful.
+        """
+        
+        for round in range(5):
+            print(f"\nHacking attempt {round+1}/5")
+            
+            current_key = self.select_key()
+            delay_time = self.select_delay_time()
+            
+            # Starts a minigame round
+            self.start_hack(current_key, delay_time)
+            
+            # Gets, strips, and stores the player's response
+            self.pressed_key = input("Enter key: ").strip()
+            
+            if not self.check_key(self.pressed_key, current_key):
+                print("\nHacking attempt unsuccessful!")
+                return False
+        
+        # If all five rounds were successful    
+        self.is_hacked = True
+        print("\nComputer successfully hacked!")
+        return True
+            
+        
 def place_computers(rooms, num_computers=5):
     """Randomly distribute computers throughout the facility under constraints like excessive clustering
     and distance from the start.
