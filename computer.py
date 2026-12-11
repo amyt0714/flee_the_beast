@@ -53,7 +53,8 @@ class Computer:
     
 
 def place_computers(rooms, num_computers=5):
-    """Randomly distribute computers throughout the facility.
+    """Randomly distribute computers throughout the facility under constraints like excessive clustering
+    and distance from the start.
 
     Primary author: Amy Tran
 
@@ -72,25 +73,45 @@ def place_computers(rooms, num_computers=5):
     random.shuffle(available_rooms)
     # Checks if the room ids in available_rooms are shuffled will delete later
     print(available_rooms)
-
+    
+    distances = {0: 0}
+    rooms_to_check = [0]
+    
+    while rooms_to_check:
+        current_id = rooms_to_check.pop(0)
+        
+        for connected_id in rooms[current_id].connections:
+            if connected_id not in distances:
+                distances[connected_id] = distances[current_id] + 1
+                rooms_to_check.append(connected_id)
+    
     selected_rooms = []
+    level_counts = {}
 
     for room_id in available_rooms:
         # Stops if all 5 computers have been placed.
         if len(selected_rooms) == num_computers:
             break
-
+        
+        level = distances[room_id]
+        
+        # Allows 2 computers at each level max
+        if level_counts.get(level, 0) >= 2:
+            continue
+        
         # Check whether the room is connected to another computer's room.
         is_connected = False
 
         for room in selected_rooms:
-            if room_id in rooms[room].connections:
+            if room_id in rooms[room].connections or room in rooms[room_id].connections:
                 is_connected = True
                 break
 
         if not is_connected:
             selected_rooms.append(room_id)
-        
+            # Tracks computers at each distance level
+            level_counts[level] = level_counts.get(level, 0) + 1
+            
     computers = []
     computer_id = 1
 
