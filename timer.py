@@ -17,13 +17,10 @@ class Timer:
         self.seconds = seconds
         self.start_time = None
         
-    def start_timer(self, seconds):
+    def start_timer(self):
         """Starts the timer.
         
         Primary author: Amy Tran
-        
-        Args: 
-            seconds (int): # of seconds the timer will countdown from.
             
         Side Effects:
             Records the timer's starting time.
@@ -139,7 +136,7 @@ class BeastTimer(Timer):
             return True
         return False
     
-class HackingTimer(GameTimer):
+class HackingTimer(Timer):
     """Manages the 3 second hacking response countdown timer."""
 
     def __init__(self):
