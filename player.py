@@ -93,6 +93,10 @@ class Player:
             rooms (dict): Dictionary containing all Room objects.
             computers (list): Computer objects assigned to different rooms
 
+        Returns:
+            tuple with bool to indicate whether player moved rooms and a computer if it was found, None
+            if there is no computer
+
         Side Effects:
             Updates player_location if the selected room is connected to player's current room
             Notifies the player if there is a computer in the room they moved to
@@ -103,6 +107,7 @@ class Player:
         # check if the selected new_room is connected to player's current room
         if room_id not in rooms:
             print("That room does not exist.")
+            return False, None
 
         # if room is connected to current one, update player_location
         elif room_id in current_room.connections:
@@ -113,11 +118,12 @@ class Player:
             for computer in computers:
                 if self.current_location == computer.room_id:
                     print("There is a computer in this room!")
-                    return computer
-            return None
+                    return True, computer
+            return True, None
 
         else:
             print("That room is not connected to your current room.")
+            return False, None
             
 
     def display_location(self):
