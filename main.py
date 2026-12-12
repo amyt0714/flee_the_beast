@@ -1,6 +1,7 @@
-from player import Player
+from player import Player 
 from room import build_room_map
 from computer import place_computers
+from beast import Beast
 
 
 def main():
@@ -16,6 +17,8 @@ def main():
 
     # Places computers throughout the map
     computers = place_computers(rooms)
+
+    beast = Beast(rooms)
 
     # computers IDs that need to be hacked
     required_computers = {computer.computer_id for computer in computers}
@@ -60,7 +63,7 @@ def main():
 
     #     try:
     #         room_id = int(choice)
-    #         player.move_room(room_id, rooms)
+    #         player.move_room(room_id, rooms, computers)
 
     #     except ValueError as error:
     #         print(error)

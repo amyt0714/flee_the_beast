@@ -113,7 +113,8 @@ class Player:
             for computer in computers:
                 if self.current_location == computer.room_id:
                     print("There is a computer in this room!")
-                    break
+                    return computer
+            return None
 
         else:
             print("That room is not connected to your current room.")
