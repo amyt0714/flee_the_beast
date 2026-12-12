@@ -16,6 +16,9 @@ def main():
 
     # Places computers throughout the map
     computers = place_computers(rooms)
+
+    # computers IDs that need to be hacked
+    required_computers = {computer.computer_id for computer in computers}
     
     # Displays computer locations for testing WILL DELETE LATER
     print("\nComputers placed:")

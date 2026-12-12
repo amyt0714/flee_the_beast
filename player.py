@@ -140,3 +140,28 @@ class Player:
             return True
         else:
             return False
+
+    def can_escape(self, computers, required_computers):
+        """Check whether the player can escape the facility based on these conditions: they have hacked all 5 computers,
+           are still alive, and they have returned to the starting room,
+
+        Primary Author:
+            Lesli Carrasco-Merino
+
+        Techniques claimed:
+            Set operations (difference)
+        
+        Args:
+            computers (list): Computer objects assigned to different rooms from place_computers()
+            required_computers (set): set of computer ids that need to be hacked to escape (created in main.py)
+
+        Returns:
+            bool: return True if all conditions for escape are met, False otherwise
+        """
+        hacked_computers = {computer.computer_id for computer in computers if computer.is_hacked}
+
+        computers_left = required_computers - hacked_computers
+
+        if not computers_left and self.current_location == 0 and self.is_alive():
+            return True 
+        return False
