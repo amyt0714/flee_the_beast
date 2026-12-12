@@ -81,8 +81,9 @@ class Player:
             return False
         
 
-    def move_room(self, room_id, rooms):
+    def move_room(self, room_id, rooms, computers):
         """Moves the player to a different room if the selected room is connected to their current room.
+           Also checks if there is a computer in the player's new room.
 
         Primary Author:
             Lesli Carrasco-Merino
@@ -90,9 +91,11 @@ class Player:
         Args:
             room_id: room identifer for the room the player wants to move to
             rooms (dict): Dictionary containing all Room objects.
+            computers (list): Computer objects assigned to different rooms
 
         Side Effects:
             Updates player_location if the selected room is connected to player's current room
+            Notifies the player if there is a computer in the room they moved to
         """
         
         # gets the player's current room
@@ -105,6 +108,12 @@ class Player:
         elif room_id in current_room.connections:
             self.current_location = room_id
             print(f"You moved successfully to Room {self.current_location}.")
+
+        # once player moves to a new room, check for a computer
+            for computer in computers:
+                if self.current_location == computer.room_id:
+                    print("There is a computer in this room!")
+                    break
 
         else:
             print("That room is not connected to your current room.")
