@@ -74,7 +74,7 @@ class Player:
             Bool: True if there is a beast encounter, False otherwise
         """
 
-        if self.current_location == beast.location:
+        if self.current_location == beast.beast_location:
             self.take_damage(1)
             return True
         else:
