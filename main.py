@@ -75,7 +75,10 @@ def main():
             move_success, computer_found = player.move_room(room_id, rooms, computers)
             
             if move_success:
-
+                
+                beast.move_beast(rooms)
+                player.check_beast_encounter(beast)
+                
                 if computer_found:
                     
                     print("\nThere is a computer in this room!")
@@ -107,7 +110,10 @@ def main():
                                     player.take_damage(0.5)
                                     print(f"\nComputer {computer_found.computer_id} hacking unsuccessful :(")
                                     print("\n--------------------------------------------------------------------------")
-
+                                    
+                                    beast.alert(player.current_location, rooms)
+                                    player.check_beast_encounter(beast)
+                                    
                                     if not player.is_alive():
                                         print("\nYou have ran out of lives. GAME OVER!")
                                         break

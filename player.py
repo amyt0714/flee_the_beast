@@ -74,13 +74,14 @@ class Player:
             Bool: True if there is a beast encounter, False otherwise
         """
 
-        if self.current_location == beast.beast_location:
+        if self.current_location == beast.beast_location and self.is_alive():
             print("You have run into the beast! You have lost 1 life.")
             self.take_damage(1)
+            print(self.display_health())
             return True
         else:
             return False
-        
+
 
     def move_room(self, room_id, rooms, computers):
         """Moves the player to a different room if the selected room is connected to their current room.
@@ -114,7 +115,7 @@ class Player:
         elif room_id in current_room.connections:
             self.current_location = room_id
             print(f"\nYou moved successfully to Room {self.current_location}.")
-
+            
         # once player moves to a new room, check for a computer
             for computer in computers:
                 if self.current_location == computer.computer_location:
