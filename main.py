@@ -127,6 +127,19 @@ def main():
                         if hack_choice == "n":
                                 print("\nYou decided not to hack the computer.")
 
+                # check if the player can escape after hacking
+                if player.can_escape(computers, required_computers):
+                    print("\nCongrats! You have successfully escaped the facility!")
+                    break
+
+                # Let beast make a move after player makes a move
+                beast.move()
+                player.check_beast_encounter(beast)
+
+                if not player.is_alive():
+                    print("\nYou have ran out of lives. GAME OVER!")
+                    break
+
         except ValueError as error:
             print(error)
 
@@ -134,6 +147,9 @@ def main():
         print()
         print(player.display_location())
         print(player.display_health())
+
+        # test beast movement, will delete
+        print(f"The beast is currently in Room {beast.beast_location}")
 
 
 if __name__ == "__main__":
