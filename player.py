@@ -134,7 +134,7 @@ class Player:
         Returns:
             str: Formatted string showing the player's current room.
         """
-        return f"You are currently in Room {self.current_location}."
+        return f"Current Room: {self.current_location}"
 
     def display_health(self):
         """Displays the player's current health.

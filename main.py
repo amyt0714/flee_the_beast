@@ -4,6 +4,23 @@ from computer import place_computers
 from beast import Beast
 from instructions import display_instructions
 
+def display_game_status(player, computers, required_computers):
+    """Displays the player's current game progress."""
+
+    hacked_computers = {
+        computer.computer_id
+        for computer in computers
+        if computer.is_hacked
+    }
+
+    remaining_computers = required_computers - hacked_computers
+    
+    print("\n-------------------------------------------------------")
+    print("GAME STATUS")
+    print(f"Current Location:        Room {player.current_location}")
+    print(f"Lives Remaining:         {player.player_lives}")
+    print(f"Computers Remaining:     {len(remaining_computers)} / {len(required_computers)}")
+    print("-------------------------------------------------------\n")
 
 def main():
     """Runs the whole game."""
@@ -26,13 +43,13 @@ def main():
     
     # Starting game
     display_instructions()
+    display_game_status(player, computers, required_computers)
     print(player.display_location())
-
+    
     while True:
         current_room = rooms[player.current_location]
 
-        print("\nAvailable rooms to enter:")
-        print(current_room.connections)
+        print(f"Connected Rooms: {current_room.connections}")
 
         choice = input("\nEnter a connected room number or Q to quit the game: ")
         print("-------------------------------------------------------")
