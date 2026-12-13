@@ -6,6 +6,7 @@ from instructions import display_instructions
 
 def display_game_status(player, computers, required_computers):
     """Displays the player's current game progress."""
+    # Need to add game timer.
 
     hacked_computers = {
         computer.computer_id
@@ -15,12 +16,12 @@ def display_game_status(player, computers, required_computers):
 
     remaining_computers = required_computers - hacked_computers
     
-    print("\n-------------------------------------------------------")
+    print("\n--------------------------------------------------------------------------")
     print("GAME STATUS")
     print(f"Current Location:        Room {player.current_location}")
     print(f"Lives Remaining:         {player.player_lives}")
     print(f"Computers Remaining:     {len(remaining_computers)} / {len(required_computers)}")
-    print("-------------------------------------------------------\n")
+    print("--------------------------------------------------------------------------\n")
 
 def main():
     """Runs the whole game."""
@@ -50,15 +51,20 @@ def main():
     while True:
         current_room = rooms[player.current_location]
 
-        print(f"Connected Rooms: {current_room.connections}")
+        print(f"\nConnected Rooms: {current_room.connections}")
 
-        choice = input("\nEnter a connected room number or Q to quit the game: ")
-        print("-------------------------------------------------------")
+        choice = input("\nEnter a connected room number, S to view game status, or Q to quit the game: ")
+        print("--------------------------------------------------------------------------")
         
-        
+        # Ends the game if player enters q
         if choice.lower() == "q":
             print("GAME OVER.")
             break
+        
+        # Displays game status if player enters s
+        if choice == "s":
+            display_game_status(player, computers, required_computers)
+            continue
         
         if not choice.isdigit():
             print("\nInvalid input! Please enter a room number or Q to quit.")

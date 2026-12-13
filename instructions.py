@@ -19,6 +19,7 @@ def display_instructions():
     print("- Enter the number of a connected room to move around.")
     print("- When you find a computer, choose Y to hack it or N to leave it for later.")
     print("- Each computer requires you to complete a 5-round hacking minigame.")
+    print("- Enter S at any time to check the game status.")
     print("- Enter Q at any time to quit the game.")
     
     print("\nCOMPUTER HACKING RULES:")
@@ -38,6 +39,6 @@ def display_instructions():
     print("- You have 10 MINUTES to hack all 5 computers and escape.")
     print("- If your lives reach 0 or time runs out, GAME OVER :(")
     
-    print("--------------------------------------------------------------------------\n")
+    print("--------------------------------------------------------------------------")
 
     print("\nGOOD LUCK!")

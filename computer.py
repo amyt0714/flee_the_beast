@@ -121,7 +121,7 @@ class Computer:
             return True
         
         for round_number in range(5):
-            print(f"\n------------ HACKING ATTEMPT {round_number+1}/5 ------------")
+            print(f"\n---------------- HACKING ATTEMPT {round_number+1}/5 ----------------")
             
             current_key = self.select_key()
             delay_time = self.select_delay_time()
@@ -139,7 +139,7 @@ class Computer:
         # If all five rounds were successful    
         self.is_hacked = True
         print("\nAll five attempts completed successfully!")
-        print("\n------------------------------------------")
+        print("\n--------------------------------------------------------------------------")
         return True
             
         
@@ -158,12 +158,8 @@ def place_computers(rooms, num_computers=5):
     """
     
     available_rooms = [room_id for room_id in rooms.keys() if room_id != 0]
-    # Checks if all room ids are in available_rooms will delete later
-    print(available_rooms)
     
     random.shuffle(available_rooms)
-    # Checks if the room ids in available_rooms are shuffled will delete later
-    print(available_rooms)
     
     distances = {0: 0}
     rooms_to_check = [0]
