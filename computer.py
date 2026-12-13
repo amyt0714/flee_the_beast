@@ -135,6 +135,7 @@ class Computer:
         # If all five rounds were successful    
         self.is_hacked = True
         print("\nAll five attempts completed successfully!")
+        print("\n------------------------------------------")
         return True
             
         

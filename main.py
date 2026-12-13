@@ -41,7 +41,11 @@ def main():
         if choice.lower() == "q":
             print("GAME OVER.")
             break
-
+        
+        if not choice.isdigit():
+            print("\nInvalid input! Please enter a room number or Q to quit.")
+            continue
+        
         try:
             room_id = int(choice)
             move_success, computer_found = player.move_room(room_id, rooms, computers)
@@ -69,11 +73,12 @@ def main():
                                 
                                 if result:
                                     print(f"\nComputer {computer.computer_id} successfully hacked!")
-                                else:
-                                    print(f"\nComputer {computer.computer_id} hacking unsuccessful :(")
+                                    print("\n------------------------------------------")
 
-                                if not result:
+                                else:
                                     player.take_damage(0.5)
+                                    print(f"\nComputer {computer.computer_id} hacking unsuccessful :(")
+                                    print("\n------------------------------------------")
                                     
                         if hack_choice == "n":
                                 print("\nYou decided not to hack the computer.")

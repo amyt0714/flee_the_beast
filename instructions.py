@@ -8,15 +8,38 @@ def display_instructions():
     print("--------------------------------------------------------------------------")
     print("Welcome to Flee The Beast!")
 
-    print("\nYou have been trapped inside this building with a Beast on the loose!")
-    print("\nTo escape, you must find and hack 5 computers, and go back to the starting room.")
+    print("\nYou have been trapped inside this building with a dangerous Beast on the loose!")
+    print("The building is set to explode, and you must find a way out before time runs out. Can you escape?")
+    
+    print("\nOBJECTIVE:")
+    print("- Find and successfully hack all 5 computers scattered throughout the building.")
+    print("- Once all 5 computers are hacked, return to the starting room (room 0) to escape.")
+    
+    print("\nHOW TO PLAY:")
+    print("- Enter the number of a connected room to move around.")
+    print("- When you find a computer, choose Y to hack it or N to leave it for later.")
+    print("- Each computer requires you to complete a 5-round hacking minigame.")
+    print("- Enter Q at any time to quit the game.")
+    
+    print("\nCOMPUTER HACKING RULES:")
+    print("- Each computer requires you to complete 5 rounds.")
+    print("- A random letter or number will appear during each round.")
+    print("- You have ONLY 3 SECONDS to enter the correct key.")
+    print("- If you enter the wrong key or run out of time, that round is unsuccessful and you fail to hack the computer.")
+    print("- Failing to hack a computer costs you HALF A LIFE.")
+    print("- You must successfully complete all 5 rounds to hack the computer.")
+    
+    print("\nWATCH OUT!")
+    print("- The Beast moves to a random room every time you move.")
+    print("- If you encounter the Beast, you lose 1 life.")
+    print("- Failing to hack a computer costs you half a life.")
 
-    print("\nYou have 10 minutes to escape the building before it blows up!")
-    print("\nThe Beast will move to a random room every time you move, so be sure to avoid it!")
+    print("\nLIVES AND TIME:")
+    print("- You start with 3 lives.")
+    print("- You have 10 MINUTES to hack all 5 computers and escape.")
+    print("- If your lives reach 0 or time runs out, GAME OVER :(")
+    
+    print("\n\nGOOD LUCK!")
 
-    print("\nYou have 3 lives:")
-    print(" - Every time you encounter the Beast, you lose a life")
-    print(" - Every time you fail to hack the computer, you lose half a life")
-    print(" - If you are out of lives, GAME OVER :(")
 
-    print("--------------------------------------------------------------------------")
+    print("--------------------------------------------------------------------------\n")
