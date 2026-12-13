@@ -75,6 +75,7 @@ class Player:
         """
 
         if self.current_location == beast.beast_location:
+            print("You have run into the beast! You have lost 1 life.")
             self.take_damage(1)
             return True
         else:
@@ -134,6 +135,16 @@ class Player:
             str: Formatted string showing the player's current room.
         """
         return f"You are currently in Room {self.current_location}."
+
+    def display_health(self):
+        """Displays the player's current health.
+        
+                Primary author: Lesli Carrasco-Merino
+        
+                Returns:
+                    str: Formatted string showing the player's current health count.
+                """
+        return f"You currently have {self.player_lives} health."
 
     def is_alive(self):
         """Checks if the player is alive (Lives must be greater than 0).
