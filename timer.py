@@ -104,37 +104,8 @@ class GameTimer(Timer):
                 Otherwise, returns None.
             """
         if player_requested:
-            return self.display_time()
+            return self.format_time()
         return None
-
-class BeastTimer(Timer):
-    """Manages the timing of the beast's movements every minute."""
-
-    def __init__(self):
-        """Initialize the beast movement timer.
-
-        Primary author: Amy Tran
-
-        Side Effects:
-            Initializes a 60-second movement timer.
-        """
-        super().__init__(60)
-        
-    def should_move(self):
-        """Check whether the beast should move.
-        
-        Primary author: Amy Tran
-
-        Returns:
-            bool: True if the beast should move, otherwise False.
-    
-        Side Effects:
-            Restarts the movement timer when it ends.
-        """
-        if self.is_finished():
-            self.start_timer()
-            return True
-        return False
     
 class HackingTimer(Timer):
     """Manages the 3 second hacking response countdown timer."""

@@ -2,7 +2,7 @@ from player import Player
 from room import build_room_map
 from computer import place_computers
 from beast import Beast
-from instructions import display_instructions
+import instructions
 
 def display_game_status(player, computers, required_computers):
     """Displays the player's current game progress."""
@@ -20,6 +20,7 @@ def display_game_status(player, computers, required_computers):
     print(f"Current Location:        Room {player.current_location}")
     print(f"Lives Remaining:         {player.player_lives}")
     print(f"Computers Remaining:     {len(remaining_computers)} / {len(required_computers)}")
+    print(f"Time Remaining:          ")
     print("--------------------------------------------------------------------------\n")
 
 def main():
@@ -42,7 +43,7 @@ def main():
         print(f"Computer {computer.computer_id}: Room {computer.computer_location}")
     
     # Starting game
-    display_instructions()
+    instructions.display_instructions()
     display_game_status(player, computers, required_computers)
     print(player.display_location())
     print(player.display_health())
