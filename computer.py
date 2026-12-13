@@ -115,9 +115,13 @@ class Computer:
             stores player's input,
             and updates the computer's is_hacked attribute when all five attempts are successful.
         """
+        # If computer is already hacked, cannot be hacked again
+        if self.is_hacked:
+            print("\nThis computer has already been hacked!")
+            return True
         
-        for round in range(5):
-            print(f"\n------------ HACKING ATTEMPT {round+1}/5 ------------")
+        for round_number in range(5):
+            print(f"\n------------ HACKING ATTEMPT {round_number+1}/5 ------------")
             
             current_key = self.select_key()
             delay_time = self.select_delay_time()

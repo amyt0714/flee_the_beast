@@ -69,16 +69,36 @@ def main():
                             print("\nInvalid choice. Please enter Y or N.")
                         
                         if hack_choice == "y":
+                            
+                            # Player can retry hacking if they fail
+                            while True:
                                 result = computer_found.hack_computer()
                                 
                                 if result:
-                                    print(f"\nComputer {computer.computer_id} successfully hacked!")
-                                    print("\n------------------------------------------")
-
+                                    print(f"\nComputer {computer_found.computer_id} successfully hacked!")
+                                    print("\n--------------------------------------------------------------------------")
+                                    break
+                                    
                                 else:
                                     player.take_damage(0.5)
-                                    print(f"\nComputer {computer.computer_id} hacking unsuccessful :(")
-                                    print("\n------------------------------------------")
+                                    print(f"\nComputer {computer_found.computer_id} hacking unsuccessful :(")
+                                    print("\n--------------------------------------------------------------------------")
+
+                                    if not player.is_alive():
+                                        print("\nYou have ran out of lives. GAME OVER!")
+                                        break
+                                    
+                                    while True:
+                                        retry_choice = input("\n Would you like to try hacking this computer again? (Y/N): ").lower()
+                                        
+                                        if retry_choice == "y" or retry_choice == "n":
+                                            break
+
+                                        print("\nInvalid choice. Please enter Y or N.")
+
+                                    if retry_choice == "n":
+                                        print("\nYou decided to give up on this computer.")
+                                        break
                                     
                         if hack_choice == "n":
                                 print("\nYou decided not to hack the computer.")

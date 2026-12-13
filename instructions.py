@@ -22,13 +22,12 @@ def display_instructions():
     print("- Enter Q at any time to quit the game.")
     
     print("\nCOMPUTER HACKING RULES:")
-    print("- Each computer requires you to complete 5 rounds.")
+    print("- Each computer requires you to complete 5 rounds; You must successfully complete all 5 rounds to hack the computer.")
     print("- A random letter or number will appear during each round.")
     print("- You have ONLY 3 SECONDS to enter the correct key.")
     print("- If you enter the wrong key or run out of time, that round is unsuccessful and you fail to hack the computer.")
-    print("- Failing to hack a computer costs you HALF A LIFE.")
-    print("- You must successfully complete all 5 rounds to hack the computer.")
-    
+    print("- You can choose to retry hacking the computer, but be careful not to run out of lives!")
+
     print("\nWATCH OUT!")
     print("- The Beast moves to a random room every time you move.")
     print("- If you encounter the Beast, you lose 1 life.")
@@ -39,7 +38,6 @@ def display_instructions():
     print("- You have 10 MINUTES to hack all 5 computers and escape.")
     print("- If your lives reach 0 or time runs out, GAME OVER :(")
     
-    print("\n\nGOOD LUCK!")
-
+    print("\nGOOD LUCK!")
 
     print("--------------------------------------------------------------------------\n")
