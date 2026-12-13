@@ -16,7 +16,6 @@ def display_game_status(player, computers, required_computers):
 
     remaining_computers = required_computers - hacked_computers
     
-    print("\n--------------------------------------------------------------------------")
     print("GAME STATUS")
     print(f"Current Location:        Room {player.current_location}")
     print(f"Lives Remaining:         {player.player_lives}")

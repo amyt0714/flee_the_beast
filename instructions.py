@@ -39,6 +39,6 @@ def display_instructions():
     print("- You have 10 MINUTES to hack all 5 computers and escape.")
     print("- If your lives reach 0 or time runs out, GAME OVER :(")
     
-    print("--------------------------------------------------------------------------")
-
     print("\nGOOD LUCK!")
+
+    print("\n--------------------------------------------------------------------------")
