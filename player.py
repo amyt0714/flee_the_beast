@@ -106,18 +106,17 @@ class Player:
         current_room = rooms[self.current_location]
         # check if the selected new_room is connected to player's current room
         if room_id not in rooms:
-            print("That room does not exist.")
+            print("\nThat room does not exist.")
             return False, None
 
         # if room is connected to current one, update player_location
         elif room_id in current_room.connections:
             self.current_location = room_id
-            print(f"You moved successfully to Room {self.current_location}.")
+            print(f"\nYou moved successfully to Room {self.current_location}.")
 
         # once player moves to a new room, check for a computer
             for computer in computers:
-                if self.current_location == computer.room_id:
-                    print("There is a computer in this room!")
+                if self.current_location == computer.computer_location:
                     return True, computer
             return True, None
 
