@@ -7,7 +7,6 @@ from timer import GameTimer
 
 def display_game_status(player, computers, required_computers, game_timer):
     """Displays the player's current game progress."""
-    # Need to add game timer.
 
     hacked_computers = {
         computer.computer_id
@@ -21,7 +20,7 @@ def display_game_status(player, computers, required_computers, game_timer):
     print(f"Current Location:        Room {player.current_location}")
     print(f"Lives Remaining:         {player.player_lives}")
     print(f"Computers Remaining:     {len(remaining_computers)} / {len(required_computers)}")
-    print(f"Time Remaining:           {game_timer.time_left()}")
+    print(f"Time Remaining:          {game_timer.format_time()}")
     print("--------------------------------------------------------------------------\n")
 
 def main():
@@ -79,7 +78,7 @@ def main():
             
             if move_success:
                 
-                beast.move_beast(rooms)
+                beast.move()
                 player.check_beast_encounter(beast)
                 
                 if computer_found:
