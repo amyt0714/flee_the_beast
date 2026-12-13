@@ -63,7 +63,13 @@ def main():
 
     #     try:
     #         room_id = int(choice)
-    #         player.move_room(room_id, rooms, computers)
+    #         move_success, computer_found = player.move_room(room_id, rooms, computers)
+
+    #        if computer_found and not computer_found.is_hacked:
+    #           result = computer_found.hack_computer()
+
+    #            if not result:
+    #                player.take_damage(0.5)
 
     #     except ValueError as error:
     #         print(error)
