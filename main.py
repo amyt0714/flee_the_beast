@@ -45,7 +45,8 @@ def main():
     display_instructions()
     display_game_status(player, computers, required_computers)
     print(player.display_location())
-    
+    print(player.display_health())
+
     while True:
         current_room = rooms[player.current_location]
 
@@ -123,9 +124,10 @@ def main():
         except ValueError as error:
             print(error)
 
-        # Display the player's location after each decision.
+        # Display the player's location and health after each decision.
         print()
         print(player.display_location())
+        print(player.display_health())
 
 
 if __name__ == "__main__":
