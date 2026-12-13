@@ -144,7 +144,7 @@ class Player:
                 Returns:
                     str: Formatted string showing the player's current health count.
                 """
-        return f"You currently have {self.player_lives} health."
+        return f"You currently have {self.player_lives} HP."
 
     def is_alive(self):
         """Checks if the player is alive (Lives must be greater than 0).
