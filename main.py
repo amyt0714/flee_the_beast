@@ -3,8 +3,9 @@ from room import build_room_map
 from computer import place_computers
 from beast import Beast
 import instructions
+from timer import GameTimer
 
-def display_game_status(player, computers, required_computers):
+def display_game_status(player, computers, required_computers, game_timer):
     """Displays the player's current game progress."""
     # Need to add game timer.
 
@@ -20,7 +21,7 @@ def display_game_status(player, computers, required_computers):
     print(f"Current Location:        Room {player.current_location}")
     print(f"Lives Remaining:         {player.player_lives}")
     print(f"Computers Remaining:     {len(remaining_computers)} / {len(required_computers)}")
-    print(f"Time Remaining:          ")
+    print(f"Time Remaining:           {game_timer.time_left()}")
     print("--------------------------------------------------------------------------\n")
 
 def main():
@@ -28,6 +29,7 @@ def main():
     
     rooms = build_room_map()
     player = Player()
+    game_timer = GameTimer()
 
     # Places computers throughout the map
     computers = place_computers(rooms)
@@ -44,9 +46,10 @@ def main():
     
     # Starting game
     instructions.display_instructions()
-    display_game_status(player, computers, required_computers)
+    display_game_status(player, computers, required_computers, game_timer)
     print(player.display_location())
     print(player.display_health())
+    game_timer.start_timer()
 
     while True:
         current_room = rooms[player.current_location]
@@ -63,7 +66,7 @@ def main():
         
         # Displays game status if player enters s
         if choice == "s":
-            display_game_status(player, computers, required_computers)
+            display_game_status(player, computers, required_computers, game_timer)
             continue
         
         if not choice.isdigit():
