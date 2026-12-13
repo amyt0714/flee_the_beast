@@ -1,17 +1,13 @@
-from player import Player 
+from player import Player
 from room import build_room_map
 from computer import place_computers
 from beast import Beast
+from instructions import display_instructions
 
 
 def main():
-    """Test running a basic room navigation test.
-
-    Primary author: Amy Tran
-
-    Side Effects:
-        Displays room information and accepts player input.
-    """
+    """Runs the whole game."""
+    
     rooms = build_room_map()
     player = Player()
 
@@ -28,22 +24,8 @@ def main():
     for computer in computers:
         print(f"Computer {computer.computer_id}: Room {computer.computer_location}")
     
-    # #Testing a computer to hack
-    # test_computer = computers[0]
-    
-    # print(f"\nTesting Computer {test_computer.computer_id}")
-
-    # # Run the five round hacking minigame
-    # result = test_computer.hack_computer()
-
-    # if result:
-    #     print(f"\nComputer {test_computer.computer_id} successfully hacked!")
-    # else:
-    #     print(f"\nComputer {test_computer.computer_id} hacking unsuccessful :(")
-    
-    # Starting game (needs instructions)
-    print("Welcome to the Flee The Beast!\n\nYou have been trapped inside this building with a Beast on the loose!\n\nTo escape, you must find and hack 5 computers, and go back to the starting room.")
-    print("\nYou have 10 minutes to escape the building before it blows up!\n\nThe Beast will move to a random room every minute, so be sure to avoid it!\n\nYou have 3 lives:\n - Every time you encounter the Beast, you lose a life\n - Every time you fail to hack the computer, you lose half a life\n - If you are out of lives, GAME OVER :(\n")
+    # Starting game
+    display_instructions()
     print(player.display_location())
 
     while True:
@@ -84,6 +66,11 @@ def main():
                         
                         if hack_choice == "y":
                                 result = computer_found.hack_computer()
+                                
+                                if result:
+                                    print(f"\nComputer {computer.computer_id} successfully hacked!")
+                                else:
+                                    print(f"\nComputer {computer.computer_id} hacking unsuccessful :(")
 
                                 if not result:
                                     player.take_damage(0.5)
