@@ -51,6 +51,11 @@ def main():
     game_timer.start_timer()
 
     while True:
+
+        if game_timer.is_finished():
+            print("\nYou have run out of time. GAME OVER!")
+            break
+
         current_room = rooms[player.current_location]
 
         print(f"\nConnected Rooms: {current_room.connections}")
@@ -139,6 +144,11 @@ def main():
                         if hack_choice == "n":
                                 print("\nYou decided not to hack the computer.")
 
+                # check if player still has time
+                if game_timer.is_finished():
+                    print("\nYou have run out of time. GAME OVER!")
+                    break
+
                 # check if the player can escape after hacking
                 if player.can_escape(computers, required_computers):
                     print("\nCongrats! You have successfully escaped the facility!")
@@ -156,8 +166,7 @@ def main():
         print(player.display_location())
         print(player.display_health())
 
-        # test beast movement, will delete
-        print(f"The beast is currently in Room {beast.beast_location}")
+
 
 
 if __name__ == "__main__":
