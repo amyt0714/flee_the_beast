@@ -77,6 +77,13 @@ def main():
             move_success, computer_found = player.move_room(room_id, rooms, computers)
             
             if move_success:
+
+                beast.move()
+                player.check_beast_encounter(beast)
+
+                if not player.is_alive():
+                    print("\nYou have ran out of lives. GAME OVER!")
+                    break
                 
                 if computer_found:
                     
@@ -136,11 +143,7 @@ def main():
                 if player.can_escape(computers, required_computers):
                     print("\nCongrats! You have successfully escaped the facility!")
                     break
-
-                # Let beast make a move after player makes a move
-                beast.move()
-                player.check_beast_encounter(beast)
-
+                
                 if not player.is_alive():
                     print("\nYou have ran out of lives. GAME OVER!")
                     break
