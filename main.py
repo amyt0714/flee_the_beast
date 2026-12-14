@@ -78,9 +78,6 @@ def main():
             
             if move_success:
                 
-                beast.move()
-                player.check_beast_encounter(beast)
-                
                 if computer_found:
                     
                     print("\nThere is a computer in this room!")

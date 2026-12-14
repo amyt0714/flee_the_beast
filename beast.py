@@ -49,4 +49,3 @@ class Beast:
         """
         return f"Beast(location={self.beast_location})"
 
-

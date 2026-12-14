@@ -77,7 +77,6 @@ class Player:
         if self.current_location == beast.beast_location and self.is_alive():
             print("You have run into the beast! You have lost 1 life.")
             self.take_damage(1)
-            print(self.display_health())
             return True
         else:
             return False
