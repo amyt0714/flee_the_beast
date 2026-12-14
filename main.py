@@ -69,7 +69,7 @@ def main():
             break
         
         # Displays game status if player enters s
-        if choice == "s":
+        if choice.lower() == "s":
             display_game_status(player, computers, required_computers, game_timer)
             continue
         
