@@ -1,23 +1,4 @@
 ## docstring format, will delete later:
-"""Description here
-
-        Primary Author:
-            Author here
-
-        Techniques claimed:
-            Techniques here
-        
-        Args:
-            args here
-
-        Returns:
-            returns here
-
-        Side Effects:
-            side effects here
-        """
-
-
 class Player:
     """Player class representing the player in Flee the Beast."""
 
@@ -58,7 +39,6 @@ class Player:
 
 
     def check_beast_encounter(self, beast):
-        # intended to work with Beast class object, still WIP
         """Checks whether the beast and player are in the same room.
 
         Primary Author:
@@ -136,6 +116,7 @@ class Player:
         """
         return f"You are currently in Room {self.current_location}."
 
+
     def display_health(self):
         """Displays the player's current health.
         
@@ -148,6 +129,7 @@ class Player:
                 """
         return f"You currently have {self.player_lives} HP."
 
+
     def is_alive(self):
         """Checks if the player is alive (Lives must be greater than 0).
         
@@ -159,6 +141,7 @@ class Player:
             return True
         else:
             return False
+
 
     def can_escape(self, computers, required_computers):
         """Check whether the player can escape the facility based on these conditions: they have hacked all 5 computers,
