@@ -1,19 +1,39 @@
 import random 
 
 class Beast:
+    """ Initializes the Beast object & sets its attributes.
+
+        Attributes:
+            valid_rooms (list): Rooms the Beast is allowed to teleport into.
+            location (int): The room the Beast is currently in (None until its first move)."""
     def __init__(self, rooms, excluded =(0,)):
+        """Sets up the Beast with the rooms it can teleport into.
+
+        Args:
+            room_names: An iterable of every room name in the game
+                
+            excluded: A tuple of room names the Beast can never enter.
+                Defaults to the Starting Room so the player is safe at the start.
+
+        Returns:
+            None
+        """
+        #
 # Rooms the beast is allowed to enter, minus the starting room
         self.valid_rooms = [room_id for room_id in rooms if room_id not in excluded]
         self.beast_location = None
         
     def move(self):
-        """Teleports into a random room. Calls to this after the player makes a move"""
+        """Teleports the beast into a random room. Calls to this after the player makes a move
+
+        Should be called exactly once after every player move.
+
+        Returns:
+            The name of the room the Beast teleported into.
+        """
         self.beast_location = random.choice(self.valid_rooms)
         return self.beast_location
-    
-    def has_caught(self,player_room):
-        # If the Beasts location is the same as the palyer then, player losses 1 health
-        pass
+
 
     def alert(self, player_room, rooms, chance=0.5):
             """Called after a failed hack; the noise may draw the beast closer.

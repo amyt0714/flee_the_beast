@@ -55,11 +55,6 @@ def main():
     # computers IDs that need to be hacked
     required_computers = {computer.computer_id for computer in computers}
     
-    # Displays computer locations for testing WILL DELETE LATER
-    print("\nComputers placed:")
-    for computer in computers:
-        print(f"Computer {computer.computer_id}: Room {computer.computer_location}")
-    
     # Starting game
     instructions.display_instructions()
     display_game_status(player, computers, required_computers, game_timer)
@@ -78,7 +73,7 @@ def main():
         print(f"\nConnected Rooms: {current_room.connections}")
 
         choice = input("\nEnter a connected room number, S to view game status, or Q to quit the game: ")
-        print("--------------------------------------------------------------------------")
+        print("---------------------------------------------------------------------------")
         
         # Ends the game if player enters q
         if choice.lower() == "q":
@@ -131,13 +126,13 @@ def main():
                                 
                                 if result:
                                     print(f"\nComputer {computer_found.computer_id} successfully hacked!")
-                                    print("\n--------------------------------------------------------------------------")
+                                    print("\n---------------------------------------------------------------------------")
                                     break
                                     
                                 else:
                                     player.take_damage(0.5)
                                     print(f"\nComputer {computer_found.computer_id} hacking unsuccessful :(")
-                                    print("\n--------------------------------------------------------------------------")
+                                    print("\n---------------------------------------------------------------------------")
                                     
                                     beast.alert(player.current_location, rooms)
                                     player.check_beast_encounter(beast)

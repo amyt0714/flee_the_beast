@@ -99,7 +99,8 @@ class Computer:
         is_correct = pressed_key.lower() == current_key
 
         print("\nYou have entered the correct key!" if is_correct else "\nYou have entered the incorrect key! Hacking failed.\n\nYou lost half a life!")
-            
+        return is_correct
+    
     def hack_computer(self):
         """Runs the computer minigame with 5 rounds.
         
@@ -119,7 +120,7 @@ class Computer:
             return True
         
         for round_number in range(5):
-            print(f"\n---------------- HACKING ATTEMPT {round_number+1}/5 ----------------")
+            print(f"\n--------------------------- HACKING ATTEMPT {round_number+1}/5 ---------------------------")
             
             current_key = self.select_key()
             delay_time = self.select_delay_time()

@@ -7,7 +7,7 @@ def display_instructions():
         Prints the game introduction and instructions.
     """
 
-    print("--------------------------------------------------------------------------")
+    print("---------------------------------------------------------------------------")
     print("Welcome to Flee The Beast!")
 
     print("\nYou have been trapped inside this building with a dangerous Beast on the loose!")
@@ -43,4 +43,4 @@ def display_instructions():
     
     print("\nGOOD LUCK!")
 
-    print("\n--------------------------------------------------------------------------")
+    print("\n---------------------------------------------------------------------------")
