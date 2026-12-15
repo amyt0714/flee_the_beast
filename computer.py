@@ -99,7 +99,8 @@ class Computer:
         is_correct = pressed_key.lower() == current_key
 
         print("\nYou have entered the correct key!" if is_correct else "\nYou have entered the incorrect key! Hacking failed.\n\nYou lost half a life!")
-            
+        return is_correct
+    
     def hack_computer(self):
         """Runs the computer minigame with 5 rounds.
         
