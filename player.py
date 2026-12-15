@@ -140,6 +140,8 @@ class Player:
         """Displays the player's current health.
         
                 Primary author: Lesli Carrasco-Merino
+
+                Technique claimed: f-strings containing expressions
         
                 Returns:
                     str: Formatted string showing the player's current health count.
