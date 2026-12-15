@@ -1,4 +1,3 @@
-## docstring format, will delete later:
 class Player:
     """Player class representing the player in Flee the Beast."""
 
