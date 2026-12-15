@@ -120,7 +120,7 @@ class Computer:
             return True
         
         for round_number in range(5):
-            print(f"\n---------------- HACKING ATTEMPT {round_number+1}/5 ----------------")
+            print(f"\n--------------------------- HACKING ATTEMPT {round_number+1}/5 ---------------------------")
             
             current_key = self.select_key()
             delay_time = self.select_delay_time()
