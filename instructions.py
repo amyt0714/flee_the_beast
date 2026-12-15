@@ -1,6 +1,8 @@
 def display_instructions():
     """Displays the introduction and instructions for Flee The Beast.
 
+    Primary author: Amy Tran
+
     Side Effects:
         Prints the game introduction and instructions.
     """

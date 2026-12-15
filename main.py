@@ -6,7 +6,24 @@ import instructions
 from timer import GameTimer
 
 def display_game_status(player, computers, required_computers, game_timer):
-    """Displays the player's current game progress."""
+    """Displays the player's current game progress/status.
+
+    Shows the player's current location,
+    # of remaining lives,
+    # of computers remaining,
+    and the time remaining in the game.
+
+    Primary author: Amy Tran
+
+    Args:
+        player (Player): The player object containing the player's current location and remaining lives.
+        computers (list): A list of Computer objects placed throughout the game rooms.
+        required_computers (set): A set of computer IDs that must be hacked to complete the game.
+        game_timer (Timer): The game timer used to determine the remaining time.
+
+    Side Effects:
+        Prints the player's current game status and progress to the console.
+    """
 
     hacked_computers = {
         computer.computer_id
@@ -164,8 +181,6 @@ def main():
         print()
         print(player.display_location())
         print(player.display_health())
-
-
 
 
 if __name__ == "__main__":

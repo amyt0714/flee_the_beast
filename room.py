@@ -4,6 +4,8 @@ class Room:
     def __init__(self, room_id):
         """Initializes a room with a name and room_id
         
+        Primary author: Amy Tran
+        
         Args:
             name (str): Room name.
             room_id (int): Unique identifier for the room.
