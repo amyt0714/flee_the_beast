@@ -149,13 +149,12 @@ def main():
                     print("\nYou have run out of time. GAME OVER!")
                     break
 
-                # check if the player can escape after hacking
+                # check if the player can escape after hacking 5 computers
                 if player.can_escape(computers, required_computers):
                     print("\nCongrats! You have successfully escaped the facility!")
                     break
                 
                 if not player.is_alive():
-                    print("\nYou have ran out of lives. GAME OVER!")
                     break
 
         except ValueError as error:
