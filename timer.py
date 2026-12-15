@@ -92,9 +92,7 @@ class GameTimer(Timer):
         """Display the remaining time when requested by the player.
         
         Primary author: Amy Tran
-    
-        Techniques claimed: Optional parameters and keyword arguments.
-    
+        
         Args:
             player_requested (bool): Whether the player wants to check the remaining time.
             It defaults to False.

@@ -80,6 +80,8 @@ class Computer:
         
         Primary Author: Amy Tran
         
+        Techniques claimed: Conditional expression
+        
         Args:
             pressed_key (str): The key entered by the player.
             current_key (str): The correct randomly selected key.
@@ -94,14 +96,10 @@ class Computer:
             print("You did not enter the key in time! Hacking failed.\n\nYou lost half a life!")
             return False
         
-        if pressed_key.lower() == current_key:
-            print("\nYou have entered the correct key!")
-            return True
-        
-        print("\nYou have entered the incorrect key! Hacking failed.\n\nYou lost half a life!") 
-        return False
-    # Still need to incorporate the player lives to decrease in this
-    
+        is_correct = pressed_key.lower() == current_key
+
+        print("\nYou have entered the correct key!" if is_correct else "\nYou have entered the incorrect key! Hacking failed.\n\nYou lost half a life!")
+            
     def hack_computer(self):
         """Runs the computer minigame with 5 rounds.
         
