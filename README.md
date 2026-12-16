@@ -147,6 +147,13 @@ CSV file link: https://docs.google.com/spreadsheets/d/1zzAngJST9UZAXjE6crH7qr6vt
 
 - **Observed Result:** Pass: The player was able to move through the connected rooms and computer detection worked as intended. Player also lost 0.5 HP and attracted the beast after a failed hacking attempt, losing another 1 HP. After hacking all 5 computers, the player was able to escape after returning to room 0, displaying a message that they have escaped the facility. 
 
-## 4. Known Limitations
+## 4. Known Test Failures and Untested Limitations
+All automated tests currently pass. The current test file focuses mostly on player navigation, player health, and computer placement. But, there are other game features that have not been directly tested by the automated tests, including:
 
-- **Hacking Timer:** The three-second hacking timer is checked after the player enters their response. The input prompt does not automatically stop accepting input when the time limit is over.
+- **Beast Encounters and Movement:** The beast's random movement, encounters with the player, and the effects of an encounter on player lives are not covered by the current automated tests.
+
+- **Hacking Minigame:** The hacking process, including key generation, response accuracy, and the three-second time limit, has not been directly tested.
+
+- **Game Timer:** The 10-minute game timer and the behavior when time expires have not been covered by the current automated tests.
+
+- **Randomized Scenarios:** Although the computer placement tests verify important placement rules, they do not test every possible randomized gameplay scenario.
