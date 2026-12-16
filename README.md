@@ -8,13 +8,13 @@
 
 - **Setup:** [How to Run the Program](#how-to-run-the-program)
 
-## Command to Launch the Game
+## Command to launch the game
 
 From 'main.py', run 'python3 main.py'
 
 More instructions can also be found in [How to Run the Program](#how-to-run-the-program)
 
-## Short Walkthrough demonstrating complete gameplay
+## Short walkthrough demonstrating complete gameplay
 
 1. The player begins in the starting room (0)
 2. The player navigates the facility based on available room connections
@@ -40,7 +40,7 @@ More instructions can also be found in [How to Run the Program](#how-to-run-the-
 ## Attribution record 
 will link contributions here when finalized
 
-## Testing evidence
+## Where to find Testing Evidence
 [Testing evidence can be found here](#testing-evidence)
 
 ## Known limitations and/or incomplete work
