@@ -147,3 +147,6 @@ CSV file link: https://docs.google.com/spreadsheets/d/1zzAngJST9UZAXjE6crH7qr6vt
 
 - **Observed Result:** Pass: The player was able to move through the connected rooms and computer detection worked as intended. Player also lost 0.5 HP and attracted the beast after a failed hacking attempt, losing another 1 HP. After hacking all 5 computers, the player was able to escape after returning to room 0, displaying a message that they have escaped the facility. 
 
+## 4. Known Limitations
+
+- **Hacking Timer:** The three-second hacking timer is checked after the player enters their response. The input prompt does not automatically stop accepting input when the time limit is over.
