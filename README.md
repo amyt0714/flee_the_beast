@@ -106,3 +106,44 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
 
 5. Contribution record
 CSV file link: https://docs.google.com/spreadsheets/d/1zzAngJST9UZAXjE6crH7qr6vtkV9_LM437mmkz47sGA/edit?usp=sharing
+
+## Testing Evidence
+
+### 1. Test Setup
+
+**Automated tests:** From the repository’s root directory, run “python -m pytest” or “python3 -m pytest” in the terminal. 
+
+**Manual Testing:** Run main.py from the repository’s root directory to start the game.
+
+## 2. Automated Test Case Inventory
+
+1. **test_player_navigation:** This verifies that player navigation works as intended by checking if the player can move to a room connected to their current one, and cannot move to one that is not connected. Also verifies computer detection functionality when moving rooms.
+
+2. **test_player_lives_cannot_be_negative:** This verifies that the player's health cannot become negative after taking damage and the functionality of the Player.take_damage and Player.is_alive methods.
+
+3. **test_place_computers_in_valid_rooms:** This verifies that the computer placement algorithm places computers in separate rooms that are also not connected.
+
+4. **test_place_computers_with_limited_rooms:** This verifies that the computer placement algorithm also works with fewer rooms. 
+
+### 3. Manual Test Cases
+
+**Test Case 1: Invalid Input and Recovery**
+
+- **Starting Conditions:** Start a new game displaying the room selection menu. The player starts in room 0 and can choose between rooms 1, 2, or 3.
+
+- **Inputs/Actions:** The player enters 7, 20, then 2. 
+
+- **Expected Result:** The game rejects the invalid room entries and displays the room selection menu again. For room 7, it notifies the player that the room they’ve chosen is not connected to their current room. For room 20, it notifies the player that room 20 does not exist. For 2, the player is allowed to move to room 2.
+
+- **Observed Result:** Pass: both invalid entries (7 and 20) notified the player that the room either does not exist or is not connected to their room, and the room selection menu was displayed again. The valid entry (2) moved the player to room 2. 
+
+**Test Case 2: Complete Gameplay Cycle and Ending**
+
+- **Starting Conditions:** Start a new game and choose a room to move to (1, 2, or 3). The player starts with 3 lives and has 5 computers to hack within 10 minutes. 
+
+- **Inputs/Actions:** The player moves through the facility to find computers and avoid running into the beast. After hacking all computers, they will move back to the starting room (0).
+
+- **Expected Result:** The player is notified when they find a computer and its hacked status. If it has not been hacked yet, the player can choose to start the hacking minigame. If the player fails the game, they lose 0.5 HP and can choose to try again. A beast encounter may also be triggered after a failed hack. If the player runs into the beast, they lose 1 HP. After the player has hacked all five computers, moved back to room 0, and still has health and time, they are able to escape. A congratulations message is displayed once the player escapes.
+
+- **Observed Result:** Pass: The player was able to move through the connected rooms and computer detection worked as intended. Player also lost 0.5 HP and attracted the beast after a failed hacking attempt, losing another 1 HP. After hacking all 5 computers, the player was able to escape after returning to room 0, displaying a message that they have escaped the facility. 
+
