@@ -34,21 +34,41 @@ More instructions can also be found in [How to Run the Program](#how-to-run-the-
 
 ## Main Algorithm (need to include explanation and worked example)
 
-- **File:**
+- **File:** [computer.py](computer.py)
 
-- **Function:**
+- **Function:** place_computers
+
+The place_computers function is responsible for distributing the five computers throughout the game's room map while following the specific placement constraints, excessive clustering and distance from the start. This encourages players to explore different areas.
+
+**Explanation:**
+- Calculates the distance of each room from the starting room (Room 0).
+- Excludes the starting room from computer placement.
+- Limits the number of computers placed at each distance level.
+- Prevents computers from being placed in directly connected rooms.
+- Randomizes available room selections so computer locations are different for each game.
+
+**Worked Example:**
+For example, the algorithm needs to place five computers throughout the facility. It first creates a list of all available rooms, excluding Room 0, and randomly shuffles the list.
+
+Next, it calculates the distance of each room from Room 0 based on the number of connections required to reach it. For example, a room that can be reached directly from Room 0 has a distance of 1, while a room that requires passing through another room has a distance of 2.
+
+As the algorithm goes through the shuffled room list, it applies two placement constraints:
+
+- Distance limit: No more than two computers can be placed at the same distance from Room 0. For example, if two computers have already been placed in rooms at distance 2, another room at distance 2 will be skipped.
+
+- Connection restriction: A computer cannot be placed in a room directly connected to another computer's room. For example, if a computer is placed in Room 4, the algorithm skips any room directly connected to Room 4.
+
+The algorithm continues checking rooms until five valid locations have been selected or no more valid locations are available. Finally, it creates a separate Computer object for each selected room and assigns each one a unique ID.
 
 ## Attribution record 
-will link contributions here when finalized
+[Attribution record can be found here](#contribution-record)
 
 ## Where to find Testing Evidence
 [Testing evidence can be found here](#testing-evidence)
 
 ## Known limitations and/or incomplete work
 
-[This information can be found in section 4 of Testing Evidence](#testing-evidence)
-
-
+[This information can be found in section 4 of Testing Evidence](#4-known-test-failures-and-untested-limitations)
 
 ## Purpose of each file
 
