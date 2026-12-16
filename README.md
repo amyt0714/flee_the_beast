@@ -1,35 +1,35 @@
-1. Purpose of each file
+## Purpose of each file
 
-main.py:
+- **main.py:**
 This is the entry point of the whole game. It builds the room map, creates the player, computers, beast, and game timer, shows the instructions, and runs the main game loop. Each turn it takes the player's input (move, view status, or quit), moves the player, handles the hacking prompts, and checks the win and lose conditions. It also contains display_game_status(), which prints the player's location, lives, computers remaining, and time left.
 
-player.py:
+- **player.py:**
 Defines the Player class, which represents the player's state and actions. It also tracks the player's current room and remaining lives.
 move_room() moves the player only to connected rooms and reports any computer in the new room, take_damage() reduces lives,
 display_location(), display_health(), and is_alive() report the player's status, and can_escape() checks the win 
 condition if all computers are hacked, player alive, and back in room 0.
 
-room.py:
+- **room.py:**
 Defines the Room class and the facility layout. Each Room stores its ID and a list of connected room IDs, and add_connection() links rooms.
 build_room_map() creates the 16 rooms (the start room plus three branching paths) and connects them in both directions. It returns a dictionary keyed by room ID, which is what makes movement restrictions possible.
 
-computer.py:
+- **computer.py:**
 Defines the Computer class and the placement algorithm. A Computer stores its ID, location, and hacked status, and runs the 5-round
 reaction-time minigame of select_key(), select_delay_time(), start_hack(), check_key(), and hack_computer().
 place_computers() randomly distributes the five computers across the map, limiting how many sit at the same distance from the start and avoiding adjacent rooms. This is the project's required original algorithm so that there won't be any sort of confusion or "unfairness."
 
-beast.py:
+- **beast.py:**
 Defines the Beast class, the enemy. Tracks the beast's location and the rooms it can enter (all except the start room). move() teleports it to a random room after each player move. has_caught() checks whether it is in the same room with the player. give_player_damage() removes a life when it catches the player.
 alert() lets a failed hack draw the beast closer.
 
-timer.py:
+- **timer.py:**
 Contains the timing classes. Timer is the parent class, with start_timer(), time_left(), is_finished(), and format_time() (MM:SS).
 GameTimer is the 10-minute countdown for the whole game. HackingTimer is the 3-second response window for the hacking minigame.
 
-instructions.py:
+- **instructions.py:**
 Holds display_instructions(), which prints the story, objective, controls, hacking rules, and warnings at the start of the game. It is kept separate so main.py stays focused on game codes.
 
-2. How to run the program:
+## How to run the program:
 
     1. Open VS Code and open a new terminal
 
@@ -42,7 +42,7 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
     4. Run the game by writing the bash command, "python main.py"
     - It would be "python3 main.py" if you're using windows
 
-3. How to use our program:
+## How to use our program:
     1. Install python3 if you don't have it already 
     2. Put the following game files under the same folder:(main.py, player.py, room.py, computer.py, beast.py, instructions.py timer.py).
     3. Open the terminal, then navigate to that folder
@@ -83,7 +83,7 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
             You have the option to leave the game early by typing (Q) it'll end the game immediately ("GAME OVER.").
             
 
-4. Annotated bibliography
+## Annotated bibliography
 
     References
 
@@ -104,12 +104,12 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
     This source was used to understand how to introduce time delays in our game and more about time.sleep(). It helped guide the implementation of timed events and delays in the computer hacking minigame, allowing the game to pause for some time before the key is revealed to the player.
 
 
-5. Contribution record
+## Contribution record
 CSV file link: https://docs.google.com/spreadsheets/d/1zzAngJST9UZAXjE6crH7qr6vtkV9_LM437mmkz47sGA/edit?usp=sharing
 
 ## Testing Evidence
 
-### 1. Test Setup
+## 1. Test Setup
 
 **Automated tests:** From the repository’s root directory, run “python -m pytest” or “python3 -m pytest” in the terminal. 
 
@@ -125,7 +125,7 @@ CSV file link: https://docs.google.com/spreadsheets/d/1zzAngJST9UZAXjE6crH7qr6vt
 
 4. **test_place_computers_with_limited_rooms:** This verifies that the computer placement algorithm also works with fewer rooms. 
 
-### 3. Manual Test Cases
+## 3. Manual Test Cases
 
 **Test Case 1: Invalid Input and Recovery**
 
