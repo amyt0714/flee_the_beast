@@ -1,0 +1,13 @@
+student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
+B20-1,Lesli Carrasco-Merino,player.py,Player.can_escape,1,7,no,cbd303c7cdc5356cf75b00c1af3275339bc0c711,individual,"Checks whether the player has met all escape conditions using set difference, player location, and the is_alive method"
+B20-1,Lesli Carrasco-Merino,player.py,Player.move_room,2,,no,bf46c02f270b657cc48861d1892ee92ee73d93b2;955f53347048b57ca178b2a6cbc0955832c56a04;92bd9599a3307de20371dad21828e535f20970b0;8a3e808125acca841304c80bd01e72787c59e097,pair,"Primary driver; paired with S02; Checks whether chosen room is connected to the player's current room, updates location if choice is valid, and checks new room for a computer"
+B20-1,Lesli Carrasco-Merino,player.py,Player.display_health,,3,no,9d81126e83415a4b3d3da680f1c49c9ff8e325b7,individual,Uses an f-string containing an expression to display the players health
+B20-2,Nicholas Charleston,beast.py ,Beast.move,1,,no,c2272c8fbd6b6c932bcc140675b4fd59e3bd3f7b,individual ,Allows the beast to move after player picks a room to enter
+B20-2,Nicholas Charleston,beast.py ,Beast.hears_footsteps,2,,no,e20486b77e89f82986a6249f186f8a5c0509daee,individual,taunts the player if the beast is close by
+B20-2,Nicholas Charleston,beast.py ,Beast.__init__,,"2,8",no,5d823d3d3ae59a683981c9a2647822f081e6b118,individual,"Optional parameter excluded=(0,);  List comprehension builds valid_rooms"
+B20-3,Eric Nguyen,computer.py,Computer.select_key,1,13,no,87b5196f30570472d0a455a1576b17c3636d2617,individual ,Randomly select a number or lowercase letter for the player
+B20-3,Eric Nguyen,beast.py ,Beast.alert(),2,,no,2df1445d87be2a2c20501d03ecf1511886e9f241,individual ,Added alert after a failed hack; the noise may draw the beast closer.
+B20-3,Eric Nguyen,beast.py ,Beast.__str__,,3,no,a4dc4d6f540d40fd6631b53b8b70ada838f7c657,individual ,Added beast location to help player know where beast is located at the moment. 
+B20-4,Amy Tran,computer.py,Computer.check_key,1,1,no,93e175e74b3cd4b8756b2b26e9f2767d1761cf49,individual,"Checks if the key is accurate and response time is less than 3 seconds, returning if it succeeds/fails; conditional expression in the last print statement of the method"
+B20-4,Amy Tran,computer.py,Computer.place_computers,2,,yes,5b2725ba003496568f272b033bbb4ac2ee027a90; ae659f5a687328412b66acc4cba2a0aaacf5aa4c,individual,Places 5 computers under constraints throughout the rooms in the game map
+B20-4,Amy Tran,timer.py,GameTimer.__init__,,10,no,4cd71e6dc80ccec68b75579bcc0b3a6364833c71,individual,Uses super() to initialize a 600-second game timer
