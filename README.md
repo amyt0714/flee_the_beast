@@ -87,19 +87,19 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
 
     References
 
-    1. W3Schools. (n.d.). Python random module. https://www.w3schools.com/python/module_random.asp
+    1. W3Schools. (n.d.). *Python random module.* https://www.w3schools.com/python/module_random.asp
 
     This website was used to understand Python's random module and its functions, specifically random.choice() and random.randint(). It helped with implementing randomized game mechanics, such as selecting rooms for the Beast's movement and generating random values during gameplay.
 
-    2. Python Software Foundation. (n.d.). random — Generate pseudo-random numbers. Python documentation. https://docs.python.org/3/library/random.html
+    2. Python Software Foundation. (n.d.). *random — Generate pseudo-random numbers.* Python documentation. https://docs.python.org/3/library/random.html
 
     This official Python documentation was used as another reference for the random module and its functions. It helped guide the implementation of randomized game mechanics, such as selecting rooms for the Beast's movement and generating random values during gameplay.
 
-    3. Python Software Foundation. (n.d.). time — Time access and conversions. Python documentation. https://docs.python.org/3/library/time.html
+    3. Python Software Foundation. (n.d.). *time — Time access and conversions*. Python documentation. https://docs.python.org/3/library/time.html
 
     This source was used to understand time-related functions and create the timer class and computer hacking time limit. For example using time.monotonic() in the GameTimer object and computer.start_hack() and computer.check_key().
 
-    4. Real Python. (n.d.). Python sleep(): How to add time delays to your code. https://realpython.com/python-sleep/
+    4. Real Python. (n.d.). *Python sleep(): How to add time delays to your code.* https://realpython.com/python-sleep/
 
     This source was used to understand how to introduce time delays in our game and more about time.sleep(). It helped guide the implementation of timed events and delays in the computer hacking minigame, allowing the game to pause for some time before the key is revealed to the player.
 
