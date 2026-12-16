@@ -7,7 +7,7 @@ B20-2,Nicholas Charleston,beast.py ,Beast.hears_footsteps,2,,no,e20486b77e89f829
 B20-2,Nicholas Charleston,beast.py ,Beast.__init__,,"2,8",no,5d823d3d3ae59a683981c9a2647822f081e6b118,individual,"Optional parameter excluded=(0,);  List comprehension builds valid_rooms"
 B20-3,Eric Nguyen,computer.py,Computer.select_key,1,13,no,87b5196f30570472d0a455a1576b17c3636d2617,individual ,Randomly select a number or lowercase letter for the player
 B20-3,Eric Nguyen,beast.py ,Beast.alert(),2,,no,2df1445d87be2a2c20501d03ecf1511886e9f241,individual ,Added alert after a failed hack; the noise may draw the beast closer.
-B20-3,Eric Nguyen,beast.py ,Beast.__str__,,3,no,a4dc4d6f540d40fd6631b53b8b70ada838f7c657,individual ,Added beast location to help player know where beast is located at the moment. 
+B20-3,Eric Nguyen,beast.py ,Beast.__str__,,14,no,a4dc4d6f540d40fd6631b53b8b70ada838f7c657,individual ,Added beast location to help player know where beast is located at the moment. 
 B20-4,Amy Tran,computer.py,Computer.check_key,1,1,no,93e175e74b3cd4b8756b2b26e9f2767d1761cf49,individual,"Checks if the key is accurate and response time is less than 3 seconds, returning if it succeeds/fails; conditional expression in the last print statement of the method"
 B20-4,Amy Tran,computer.py,Computer.place_computers,2,,yes,5b2725ba003496568f272b033bbb4ac2ee027a90; ae659f5a687328412b66acc4cba2a0aaacf5aa4c,individual,Places 5 computers under constraints throughout the rooms in the game map
 B20-4,Amy Tran,timer.py,GameTimer.__init__,,10,no,4cd71e6dc80ccec68b75579bcc0b3a6364833c71,individual,Uses super() to initialize a 600-second game timer

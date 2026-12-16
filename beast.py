@@ -108,6 +108,8 @@ class Beast:
 
     def __repr__(self):
         """
+        Primary author: Eric Nguyen
+        
         Returns:
             str: A debug string showing where the beast is.
         """
@@ -117,8 +119,6 @@ class Beast:
             """Report whether the beast has been placed on the map.
 
             Primary author: Eric Nguyen
-            
-            Technique claimed: Magic method
 
             Returns:
                 bool: True if the beast has a location, otherwise False.
@@ -129,6 +129,8 @@ class Beast:
             """Describe the beast's location in a player-friendly message.
 
             Primary author: Eric Nguyen
+            
+            Technique claimed: Magic method
 
             Returns:
                 str: A sentence about whuch room the beast is in.
