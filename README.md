@@ -32,7 +32,7 @@ More instructions can also be found in [How to Run the Program](#how-to-run-the-
 - **Taking damage:** The player loses 0.5 HP if they fail the hacking minigame, and loses 1 HP after a beast encounter
 - **Game Timer:** Press “S” to display the time left during the game.
 
-## Main Algorithm (need to include explanation and worked example)
+## Main Algorithm
 
 - **File:** [computer.py](computer.py)
 
