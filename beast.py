@@ -6,6 +6,14 @@ class Beast:
         Attributes:
             valid_rooms (list): Rooms the Beast is allowed to teleport into.
             location (int): The room the Beast is currently in (None until its first move)."""
+    TAUNTS = {
+        "near": [
+            "It's close. Very close.",
+            "You can almost feel its breath on your neck.",
+            "Something is scratching at the walls nearby...",
+            "You hear footsteps in the next room.",
+        ],
+    }
     def __init__(self, rooms, excluded =(0,)):
         """Sets up the Beast with the rooms it can teleport into.
 
@@ -61,6 +69,34 @@ class Beast:
 
             self.beast_location = random.choice(targets)
             return True
+    def hears_footsteps(self, player_room, rooms):
+        """Check whether the Beast is in a room connected to the player's room.
+
+        Primary author: Nicholas Charleston
+
+        Args:
+            player_room (int): The room ID the player is currently in.
+            rooms (dict): All Room objects, keyed by room ID.
+
+        Returns:
+            bool: True if the Beast is in a connected room, otherwise False.
+        """
+        if not self:
+            return False
+
+        return self.beast_location in rooms[player_room].connections
+
+    def taunt(self, event="near"):
+        """Return a random taunt for the given event.
+
+        Args:
+            event (str): Which kind of taunt to use. Defaults to "near".
+
+        Returns:
+            str: A random taunt line for that event.
+        """
+        lines = self.TAUNTS.get(event, self.TAUNTS["near"])
+        return random.choice(lines)
 
     def __repr__(self):
         """
