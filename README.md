@@ -1,3 +1,54 @@
+# Grader's Guide
+
+## The Python version, approved dependencies, and any setup required
+
+- **Python Version:** Python 3.14.3
+
+- **Dependencies:**
+
+- **Setup:** [How to Run the Program](#how-to-run-the-program)
+
+## Command to Launch the Game
+
+From 'main.py', run 'python3 main.py'
+
+More instructions can also be found in [How to Run the Program](#how-to-run-the-program)
+
+## Short Walkthrough demonstrating complete gameplay
+
+1. The player begins in the starting room (0)
+2. The player navigates the facility based on available room connections
+3. Locate and hack computers through the time-based reaction minigame
+4. Avoid the beast and preserve lives
+5. Return to the starting room after hacking all 5 computers to escape before time runs out
+
+## Core Capabilities 
+
+- **Player navigation:** The player is allowed to move through connected rooms only, the game notfies player of invalid moves
+- **Computer placement:** The computers are randomly placed in separate, nonconnected rooms to avoid clustering
+- **Hacking:** The player can start the time-based hacking minigame when they encounter a computer
+- **Beast movement:** The beast moves to a random room after the player makes a move. It may also move into the player's room after a failed hacking attempt
+- **Taking damage:** The player loses 0.5 HP if they fail the hacking minigame, and loses 1 HP after a beast encounter
+- **Game Timer:** Press “S” to display the time left during the game.
+
+## Main Algorithm (need to include explanation and worked example)
+
+- **File:**
+
+- **Function:**
+
+## Attribution record 
+will link contributions here when finalized
+
+## Testing evidence
+[Testing evidence can be found here](#testing-evidence)
+
+## Known limitations and/or incomplete work
+
+[This information can be found in section 4 of Testing Evidence](#testing-evidence)
+
+
+
 ## Purpose of each file
 
 - **main.py:**
@@ -49,7 +100,7 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
     4. In the terminal type python main.py, but if that doesn't work you could try python3 main.py. 
 
     Game Start:
-        The game will start by displaying the instructions of the game, followed by the game status, and your starting room. The timmer starts as soon as the game begins which is when you leave the starting room. 
+        The game will start by displaying the instructions of the game, followed by the game status, and your starting room. The timer starts as soon as the game begins which is when you leave the starting room. 
 
     Controls:
         Each turn, the game lists the room that you are able to travel too also known as "the connecting room". These are the only rooms that you are able to walk into from the position that you are currently at. Then it asks for an input: you can either pick one of the 2 avaliable rooms to enter, press the key (S) to show ur current game status, or the key (Q) to Quit the game. Both upper and lower case works, so no need to be case sensative. Picking a room that isn't curently available to you will produce an error message. 
