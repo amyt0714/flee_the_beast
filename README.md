@@ -1,5 +1,5 @@
-#readme
-1. 1. 
+1. Purpose of each file
+
 main.py:
 This is the entry point of the whole game. It builds the room map, creates the player, computers, beast, and game timer, shows the instructions, and runs the main game loop. Each turn it takes the player's input (move, view status, or quit), moves the player, handles the hacking prompts, and checks the win and lose conditions. It also contains display_game_status(), which prints the player's location, lives, computers remaining, and time left.
 
@@ -29,7 +29,7 @@ GameTimer is the 10-minute countdown for the whole game. HackingTimer is the 3-s
 instructions.py:
 Holds display_instructions(), which prints the story, objective, controls, hacking rules, and warnings at the start of the game. It is kept separate so main.py stays focused on game codes.
 
-2. Running the Program:
+2. How to run the program:
 
     1. Open VS Code and open a new terminal
 
@@ -42,15 +42,11 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
     4. Run the game by writing the bash command, "python main.py"
     - It would be "python3 main.py" if you're using windows
 
-
-
-
 3. How to use our program:
     1. Install python3 if you don't have it already 
-    2. Put the following game files under the same folder:(main.py, player.py, room.py, computer.py, beast.py, instructions.py, timer.py).
-    3. Open the terminal, then naviagte to that folder
-    4. In the terminal type python main.py, but if that doesn't work you could try 
-    python3 main.py. 
+    2. Put the following game files under the same folder:(main.py, player.py, room.py, computer.py, beast.py, instructions.py timer.py).
+    3. Open the terminal, then navigate to that folder
+    4. In the terminal type python main.py, but if that doesn't work you could try python3 main.py. 
 
     Game Start:
         The game will start by displaying the instructions of the game, followed by the game status, and your starting room. The timmer starts as soon as the game begins which is when you leave the starting room. 
@@ -88,8 +84,24 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
             
 
 4. Annotated bibliography
-(ask about import Timmer)
 
+    References
+
+    1. W3Schools. (n.d.). Python random module. https://www.w3schools.com/python/module_random.asp
+
+    This website was used to understand Python's random module and its functions, specifically random.choice() and random.randint(). It helped with implementing randomized game mechanics, such as selecting rooms for the Beast's movement and generating random values during gameplay.
+
+    2. Python Software Foundation. (n.d.). random — Generate pseudo-random numbers. Python documentation. https://docs.python.org/3/library/random.html
+
+    This official Python documentation was used as another reference for the random module and its functions. It helped guide the implementation of randomized game mechanics, such as selecting rooms for the Beast's movement and generating random values during gameplay.
+
+    3. Python Software Foundation. (n.d.). time — Time access and conversions. Python documentation. https://docs.python.org/3/library/time.html
+
+    This source was used to understand time-related functions and create the timer class and computer hacking time limit. For example using time.monotonic() in the GameTimer object and computer.start_hack() and computer.check_key().
+
+    4. Real Python. (n.d.). Python sleep(): How to add time delays to your code. https://realpython.com/python-sleep/
+
+    This source was used to understand how to introduce time delays in our game and more about time.sleep(). It helped guide the implementation of timed events and delays in the computer hacking minigame, allowing the game to pause for some time before the key is revealed to the player.
 
 
 5. Contribution record
