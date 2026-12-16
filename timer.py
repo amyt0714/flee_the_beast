@@ -81,7 +81,7 @@ class GameTimer(Timer):
         
         Primary author: Amy Tran
         
-        Technique claimed: super()
+        Technique claimed: 10. super()
         
         Side Effects:
             Initializes a 600-second game timer.

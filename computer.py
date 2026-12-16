@@ -80,7 +80,7 @@ class Computer:
         
         Primary Author: Amy Tran
         
-        Techniques claimed: Conditional expression
+        Techniques claimed: 1. Conditional expression
         
         Args:
             pressed_key (str): The key entered by the player.

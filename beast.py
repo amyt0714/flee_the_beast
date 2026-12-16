@@ -17,6 +17,12 @@ class Beast:
     def __init__(self, rooms, excluded =(0,)):
         """Sets up the Beast with the rooms it can teleport into.
 
+        Primary author: Nicholas Charleston
+        
+        Techniques claimed:
+        2. Optional parameters
+        8. List comprehension
+
         Args:
             room_names: An iterable of every room name in the game
                 
@@ -26,7 +32,7 @@ class Beast:
         Returns:
             None
         """
-        #
+
 # Rooms the beast is allowed to enter, minus the starting room
         self.valid_rooms = [room_id for room_id in rooms if room_id not in excluded]
         self.beast_location = None
@@ -35,6 +41,8 @@ class Beast:
         """Teleports the beast into a random room. Calls to this after the player makes a move
 
         Should be called exactly once after every player move.
+        
+        Primary author: Nicholas Charleston
 
         Returns:
             The name of the room the Beast teleported into.
