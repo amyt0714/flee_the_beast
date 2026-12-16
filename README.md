@@ -157,7 +157,7 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
 
 
 ## Contribution record
-CSV file link: https://docs.google.com/spreadsheets/d/1zzAngJST9UZAXjE6crH7qr6vtkV9_LM437mmkz47sGA/edit?usp=sharing
+See [contributions.csv](contributions.csv)
 
 ## Testing Evidence
 
