@@ -70,7 +70,7 @@ The algorithm continues checking rooms until five valid locations have been sele
 
 [This information can be found in section 4 of Testing Evidence](#4-known-test-failures-and-untested-limitations)
 
-## Purpose of each file
+# Purpose of each file
 
 - **main.py:**
 This is the entry point of the whole game. It builds the room map, creates the player, computers, beast, and game timer, shows the instructions, and runs the main game loop. Each turn it takes the player's input (move, view status, or quit), moves the player, handles the hacking prompts, and checks the win and lose conditions. It also contains display_game_status(), which prints the player's location, lives, computers remaining, and time left.
@@ -101,7 +101,7 @@ GameTimer is the 10-minute countdown for the whole game. HackingTimer is the 3-s
 - **instructions.py:**
 Holds display_instructions(), which prints the story, objective, controls, hacking rules, and warnings at the start of the game. It is kept separate so main.py stays focused on game codes.
 
-## How to run the program:
+# How to run the program:
 
     1. Open VS Code and open a new terminal
 
@@ -114,7 +114,7 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
     4. Run the game by writing the bash command, "python main.py"
     - It would be "python3 main.py" if you're using windows
 
-## How to use our program:
+# How to use our program:
     1. Install python3 if you don't have it already 
     2. Put the following game files under the same folder:(main.py, player.py, room.py, computer.py, beast.py, instructions.py timer.py).
     3. Open the terminal, then navigate to that folder
@@ -155,7 +155,7 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
             You have the option to leave the game early by typing (Q) it'll end the game immediately ("GAME OVER.").
             
 
-## Annotated bibliography
+# Annotated bibliography
 
     References
 
@@ -176,10 +176,10 @@ Holds display_instructions(), which prints the story, objective, controls, hacki
     This source was used to understand how to introduce time delays in our game and more about time.sleep(). It helped guide the implementation of timed events and delays in the computer hacking minigame, allowing the game to pause for some time before the key is revealed to the player.
 
 
-## Contribution record
+# Contribution record
 See [contributions.csv](contributions.csv)
 
-## Testing Evidence
+# Testing Evidence
 
 ## 1. Test Setup
 
