@@ -55,6 +55,10 @@ def main():
     # computers IDs that need to be hacked
     required_computers = {computer.computer_id for computer in computers}
     
+    # place the beast if it isn't on the map yet
+    if not beast:
+        beast.move()
+        
     # Starting game
     instructions.display_instructions()
     display_game_status(player, computers, required_computers, game_timer)

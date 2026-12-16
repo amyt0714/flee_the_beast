@@ -69,3 +69,26 @@ class Beast:
         """
         return f"Beast(location={self.beast_location})"
 
+    def __bool__(self):
+            """Report whether the beast has been placed on the map.
+
+            Primary author: Eric Nguyen
+            
+            Technique claimed: Magic method
+
+            Returns:
+                bool: True if the beast has a location, otherwise False.
+            """
+            return self.beast_location is not None
+
+    def __str__(self):
+            """Describe the beast's location in a player-friendly message.
+
+            Primary author: Eric Nguyen
+
+            Returns:
+                str: A sentence about whuch room the beast is in.
+            """
+            if not self:  
+                return "The beast has not appeared yet."
+            return f"The beast is lurking in Room {self.beast_location}."
