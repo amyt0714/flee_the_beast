@@ -4,7 +4,8 @@
 
 - **Python Version:** Python 3.14.3
 
-- **Dependencies:**
+- **Dependencies:** The game mostly uses Python's standard library, like random, re, and time. No additional modules are needed to run the game. For testing, pytest is required to run the automated tests.
+To install pytest, run: pip install pytest
 
 - **Setup:** [How to Run the Program](#how-to-run-the-program)
 
