@@ -141,7 +141,6 @@ class Player:
         else:
             return False
 
-
     def can_escape(self, computers, required_computers):
         """Check whether the player can escape the facility based on these conditions: they have hacked all 5 computers,
            are still alive, and they have returned to the starting room,

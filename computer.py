@@ -140,7 +140,6 @@ class Computer:
         print("\nAll five attempts completed successfully!")
         print("\n--------------------------------------------------------------------------")
         return True
-            
         
 def place_computers(rooms, num_computers=5):
     """Randomly distribute computers throughout the facility under constraints like excessive clustering
@@ -207,4 +206,3 @@ def place_computers(rooms, num_computers=5):
         computer_id += 1
 
     return computers
-

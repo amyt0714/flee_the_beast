@@ -181,6 +181,5 @@ def main():
         print(player.display_location())
         print(player.display_health())
 
-
 if __name__ == "__main__":
     main()

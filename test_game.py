@@ -64,6 +64,7 @@ def test_place_computers_in_valid_rooms():
         for k in range(i + 1, len(computer_locations)):
             assert computer_locations[k] not in rooms[computer_locations[i]].connections
 
+
 # Special test case testing computer placement algorithm
 def test_place_computers_with_limited_rooms():
     """Checks that computer placement algorithm works with less available rooms."""
