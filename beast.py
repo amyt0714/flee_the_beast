@@ -97,6 +97,8 @@ class Beast:
     def taunt(self, event="near"):
         """Return a random taunt for the given event.
 
+        Primary Authour: Nicholas Charleston
+
         Args:
             event (str): Which kind of taunt to use. Defaults to "near".
 
