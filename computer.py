@@ -89,16 +89,16 @@ class Computer:
         Returns:
             bool: True if the correct key was entered before three seconds pass, otherwise False.
         """
-        
-        response_time = time.monotonic() - self.hack_start_time
-        
-        if response_time > 3:
+                
+        if self.hack_timer.is_finished():
             print("You did not enter the key in time! Hacking failed.\n\nYou lost half a life!")
             return False
         
         is_correct = pressed_key.lower() == current_key
 
-        print("\nYou have entered the correct key!" if is_correct else "\nYou have entered the incorrect key! Hacking failed.\n\nYou lost half a life!")
+        message = ("You have entered the correct key!" if is_correct else "You have entered the incorrect key! Hacking failed.")
+        print(message)
+        
         return is_correct
     
     def hack_computer(self):
